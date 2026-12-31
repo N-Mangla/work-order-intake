@@ -51,6 +51,7 @@ The review screen labels model output **Generated locally** and bundled examples
 | [`lib/work-orders.ts`](lib/work-orders.ts) | Defines draft and work-order fields and validates the reviewer’s edits before approval. |
 | [`lib/samples.ts`](lib/samples.ts) | Pairs each bundled request with its fixed draft and matches notes with extra whitespace. |
 | [`tests/work-orders.test.ts`](tests/work-orders.test.ts) | Covers sample matching, missing approval fields, and approval after correcting a draft. |
+| [`tests/extract.test.ts`](tests/extract.test.ts) | Exercises the extraction handler, including request validation, source evidence, site-review flags, and upstream failures with a mocked model response. |
 
 ## Extraction evaluation
 
@@ -76,8 +77,11 @@ The review flag metrics cover the service site. Nine drafts needed site review b
 
 ## Verify a change
 
+GitHub Actions runs the checks below with Node.js 22 on pull requests to `main` and pushes to `main`. Tests do not require Ollama or model credentials; the separate extraction evaluation above uses the actual model.
+
 ```sh
-npm run lint
+npm ci
 npm test
+npm run lint
 npm run build
 ```
