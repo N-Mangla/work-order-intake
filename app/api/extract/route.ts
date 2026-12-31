@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { findSample } from "../../../lib/samples";
+import { findSample } from "../../../lib/samples.ts";
 import type { Draft } from "../../../lib/work-orders";
 
 const requestSchema = z.object({
